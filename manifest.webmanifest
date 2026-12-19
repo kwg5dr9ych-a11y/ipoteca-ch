@@ -1,0 +1,9 @@
+{
+  "name": "Ipoteca CH – Calcolatore casa",
+  "short_name": "Ipoteca CH",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#102a43",
+  "description": "Calcolatore immobiliare e confronto ipoteche per la Svizzera"
+}

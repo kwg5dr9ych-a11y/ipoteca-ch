@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102a43">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Ipoteca CH – Calcolatore casa</title>
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#172b4d;--muted:#62748a;--line:#dce4ed;--blue:#174a78;--green:#087f5b;--red:#b54747}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#102a43;color:white;padding:22px 18px 18px;position:sticky;top:0;z-index:2}header h1{font-size:21px;margin:0 0 4px}header p{margin:0;color:#d5e2ef;font-size:12px}
+main{max-width:760px;margin:auto;padding:14px 12px 40px}.tabs{display:flex;gap:7px;overflow:auto;margin:0 0 13px}.tab{border:1px solid var(--line);background:white;color:var(--blue);border-radius:20px;padding:9px 13px;white-space:nowrap;font-weight:650}.tab.active{background:var(--blue);color:white}
+.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:12px;box-shadow:0 2px 8px #18334d0a}.card h2{font-size:17px;margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{min-width:0}.field.full{grid-column:1/-1}label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}input,select{width:100%;border:1px solid #cbd6e2;border-radius:9px;padding:11px 9px;font-size:16px;background:#fff;color:var(--ink)}input:focus,select:focus{outline:2px solid #9fc5e6;border-color:var(--blue)}.hint{font-size:11px;color:var(--muted);margin-top:4px}.metric{background:#edf4fa;border-radius:12px;padding:13px}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:23px;display:block;margin-top:3px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.green{color:var(--green)}.red{color:var(--red)}.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #edf1f5}.row:last-child{border:0}.row span:first-child{color:var(--muted)}.row b{text-align:right;font-variant-numeric:tabular-nums}.btn{border:0;background:var(--blue);color:white;border-radius:10px;padding:11px 14px;font-weight:700;font-size:14px}.btn.secondary{background:#e8eff6;color:var(--blue)}.btn.danger{background:#fceeee;color:var(--red)}.btns{display:flex;gap:8px;flex-wrap:wrap}.offer{border:1px solid var(--line);border-radius:11px;padding:11px;margin:8px 0}.offerhead{display:flex;justify-content:space-between;gap:8px;font-weight:700}.small{font-size:12px;color:var(--muted)}.pill{font-size:11px;padding:4px 7px;background:#e8f5ef;color:var(--green);border-radius:20px}.note{font-size:12px;line-height:1.45;color:var(--muted)}a{color:#145a8d}.footer{font-size:11px;color:var(--muted);text-align:center;padding:15px}.wide{width:100%}
+@media(max-width:390px){.grid{gap:8px}.card{padding:12px}.metric strong{font-size:20px}}
+</style>
+</head>
+<body>
+<header><h1>🏡 Ipoteca CH</h1><p>Calcolatore immobiliare svizzero · dati salvati su questo dispositivo</p></header>
+<main>
+<nav class="tabs">
+<button class="tab active" data-tab="casa">Casa & costi</button>
+<button class="tab" data-tab="ipoteca">Ipoteca</button>
+<button class="tab" data-tab="fisco">Fiscalità</button>
+<button class="tab" data-tab="offerte">Confronta offerte</button>
+<button class="tab" data-tab="famiglia">Famiglia</button>
+</nav>
+
+<section id="casa" class="panel active">
+<div class="card"><h2>Immobile e capitale</h2><div class="grid">
+<div class="field"><label>Prezzo d'acquisto (CHF)</label><input id="price" type="number" step="5000"></div>
+<div class="field"><label>Capitale proprio disponibile (CHF)</label><input id="equity" type="number" step="5000"></div>
+<div class="field"><label>Spese d'acquisto (CHF)</label><input id="fees" type="number" step="500"></div>
+<div class="field"><label>Le spese sono pagate con il capitale?</label><select id="feesFromEquity"><option value="no">No, a parte</option><option value="yes">Sì, incluse nel capitale</option></select></div>
+<div class="field"><label>Località / Comune</label><input id="place" type="text"></div>
+<div class="field"><label>Tipo immobile</label><select id="type"><option>Casa indipendente</option><option>Bifamiliare / semi-indipendente</option><option>Casa a schiera</option><option>Appartamento</option></select></div>
+<div class="field"><label>Superficie abitabile (m²)</label><input id="living" type="number"></div>
+<div class="field"><label>Terreno (m²)</label><input id="land" type="number"></div>
+<div class="field"><label>Anno costruzione</label><input id="year" type="number"></div>
+<div class="field"><label>Valore fiscale (CHF, se noto)</label><input id="taxValue" type="number" step="5000"></div>
+</div></div>
+<div class="card"><h2>Costi mensili della proprietà</h2><div class="grid">
+<div class="field"><label>Riserva manutenzione / lavori (CHF)</label><input id="maintenance" type="number"></div>
+<div class="field"><label>Riscaldamento, acqua, elettricità, rifiuti</label><input id="utilities" type="number"></div>
+<div class="field"><label>Assicurazione edificio / altre spese</label><input id="insurance" type="number"></div>
+<div class="field"><label>Imposte immobiliari / comunali (CHF/mese)</label><input id="propertyTax" type="number"></div>
+<div class="field"><label>Altri costi mensili</label><input id="otherCosts" type="number"></div>
+</div></div>
+<div class="card"><h2>Affitto di unità separata</h2><div class="grid">
+<div class="field"><label>Affitto lordo mensile (CHF)</label><input id="rent" type="number"></div>
+<div class="field"><label>Costi non recuperabili / sfitto (CHF/mese)</label><input id="rentCosts" type="number"></div>
+</div><p class="hint">Inserisci qui l'affitto realmente disponibile al netto dei costi di gestione, oppure indica i costi nel campo dedicato.</p></div>
+</section>
+
+<section id="ipoteca" class="panel">
+<div class="card"><h2>Condizioni ipotecarie</h2><div class="grid">
+<div class="field"><label>Modello</label><select id="model"><option>Ipoteca fissa</option><option>SARON</option><option>Variabile</option></select></div>
+<div class="field"><label>Durata tasso fisso</label><select id="term"><option>2</option><option>3</option><option>5</option><option>7</option><option>10</option><option>12</option><option selected>15</option><option>20</option></select></div>
+<div class="field"><label>Tasso annuo (%)</label><input id="rate" type="number" step="0.01"></div>
+<div class="field"><label>Durata desiderata per estinguere il debito (anni)</label><input id="payoff" type="number"></div>
+<div class="field"><label>Ammortamento annuo volontario (CHF)</label><input id="extraAmort" type="number"></div>
+<div class="field"><label>Tasso teorico banca (%)</label><input id="stressRate" type="number" step="0.1"></div>
+<div class="field"><label>Manutenzione teorica banca (% prezzo)</label><input id="stressMaint" type="number" step="0.1"></div>
+</div><p class="hint">La durata del tasso (es. 15 anni) non è la stessa cosa del tempo scelto per estinguere l'ipoteca.</p></div>
+<div class="card"><h2>Risultato ipotecario</h2><div id="mortgageResults"></div></div>
+</section>
+
+<section id="fisco" class="panel">
+<div class="card"><h2>Stima fiscale</h2><div class="grid">
+<div class="field"><label>Valore locativo annuo (CHF, se noto)</label><input id="imputedRent" type="number"></div>
+<div class="field"><label>Reddito da affitto annuo (CHF)</label><input id="rentalAnnualTax" type="number"></div>
+<div class="field"><label>Aliquota marginale stimata (%)</label><input id="taxRate" type="number" step="0.5"></div>
+<div class="field"><label>Deduzione manutenzione annua stimata (CHF)</label><input id="deductMaint" type="number"></div>
+<div class="field"><label>Altre deduzioni annue (CHF)</label><input id="otherDeductions" type="number"></div>
+<div class="field"><label>Accantonamento fiscale mensile (CHF)</label><input id="taxBuffer" type="number"></div>
+</div><p class="note">È una stima semplificata, non una dichiarazione fiscale. Le regole svizzere sull'imposizione del valore locativo cambiano dal 2029: verifica anno fiscale, cantone, Comune, valore locativo e deduzioni con l'autorità fiscale o un consulente.</p><div id="taxResults"></div></div>
+</section>
+
+<section id="offerte" class="panel">
+<div class="card"><h2>Confronto offerte ricevute</h2><p class="note">Aggiungi i tassi personalizzati ottenuti da banche o broker. L'app confronta interessi, costo mensile e costo totale stimato per la durata selezionata.</p>
+<div class="grid">
+<div class="field"><label>Banca / broker</label><input id="offerName" placeholder="Es. SGKB, UBS, Comparis"></div>
+<div class="field"><label>Durata (anni)</label><input id="offerTerm" type="number" value="10"></div>
+<div class="field"><label>Tasso (%)</label><input id="offerRate" type="number" step="0.01" placeholder="1.65"></div>
+<div class="field"><label>Commissioni iniziali (CHF)</label><input id="offerFees" type="number" value="0"></div>
+</div><div class="btns" style="margin-top:10px"><button class="btn" id="addOffer">Aggiungi offerta</button><button class="btn secondary" id="clearOffers">Cancella offerte</button></div><div id="offersList"></div></div>
+<div class="card"><h2>Confronta i tassi online</h2><p class="note">Apri i comparatori per aggiornare i tassi e poi inserisci nell'app le offerte adatte al tuo immobile. I tassi pubblicizzati sono indicativi e non sono preventivi personalizzati.</p>
+<div class="offer"><b>Comparis</b><p class="small">Confronto di oltre 30 istituti e servizio di negoziazione.</p><a target="_blank" rel="noopener" href="https://it.comparis.ch/hypotheken/zinssatz/">Apri confronto Comparis ↗</a></div>
+<div class="offer"><b>MoneyPark</b><p class="small">Confronto di oltre 100 banche, assicurazioni e casse pensioni.</p><a target="_blank" rel="noopener" href="https://www.moneypark.ch/ch/mp/it/home/ipoteche/confronto-tra-ipoteche.html">Apri MoneyPark ↗</a></div>
+<div class="offer"><b>HYPOTHEKE.ch</b><p class="small">Offerte online di numerosi istituti, tassi aggiornati frequentemente.</p><a target="_blank" rel="noopener" href="https://www.hypotheke.ch/en/">Apri HYPOTHEKE.ch ↗</a></div>
+<div class="offer"><b>moneyland.ch</b><p class="small">Confronto di tassi guida per diversi modelli ipotecari.</p><a target="_blank" rel="noopener" href="https://www.moneyland.ch/en/mortgages-comparison">Apri moneyland.ch ↗</a></div>
+</div>
+</section>
+
+<section id="famiglia" class="panel">
+<div class="card"><h2>Redditi e budget familiare</h2><div class="grid">
+<div class="field"><label>Il tuo lordo mensile (CHF)</label><input id="salary1" type="number"></div>
+<div class="field"><label>Mensilità annue</label><input id="months1" type="number"></div>
+<div class="field"><label>Lordo mensile coniuge (CHF)</label><input id="salary2" type="number"></div>
+<div class="field"><label>Mensilità annue coniuge</label><input id="months2" type="number"></div>
+<div class="field"><label>Altri redditi lordi annui (CHF)</label><input id="otherIncome" type="number"></div>
+<div class="field"><label>Altri debiti mensili (CHF)</label><input id="debts" type="number"></div>
+<div class="field"><label>Kita / childcare mensile (CHF)</label><input id="childcare" type="number"></div>
+<div class="field"><label>Altre spese familiari mensili (CHF)</label><input id="familyCosts" type="number"></div>
+</div></div>
+<div class="card"><h2>Risultato complessivo</h2><div id="familyResults"></div></div>
+</section>
+
+<div class="card"><h2>Riepilogo immediato</h2><div class="metrics">
+<div class="metric"><small>Ipoteca necessaria</small><strong id="kLoan">—</strong></div>
+<div class="metric"><small>Uscita casa prima affitto</small><strong id="kGross">—</strong></div>
+<div class="metric"><small>Costo netto dopo affitto</small><strong id="kNet">—</strong></div>
+<div class="metric"><small>Sostenibilità bancaria</small><strong id="kStress">—</strong></div>
+</div><p class="note" id="summaryNote" style="margin-bottom:0"></p></div>
+<div class="btns"><button class="btn secondary" id="reset">Ripristina dati iniziali</button><button class="btn secondary" id="export">Esporta riepilogo .txt</button></div>
+<p class="footer">Ipoteca CH · Calcoli indicativi, non costituiscono un'offerta bancaria né consulenza fiscale o finanziaria. Verifica sempre i dati con banca, notaio e autorità fiscali.</p>
+</main>
+<script>
+const defaults={price:0,equity:0,fees:0,feesFromEquity:"no",place:"",type:"Casa indipendente / bifamiliare",living:0,land:0,year:0,taxValue:0,maintenance:0,utilities:0,insurance:0,propertyTax:0,otherCosts:0,rent:0,rentCosts:0,model:"Ipoteca fissa",term:10,rate:0,payoff:25,extraAmort:0,stressRate:5,stressMaint:1,imputedRent:0,rentalAnnualTax:0,taxRate:0,deductMaint:0,otherDeductions:0,taxBuffer:0,salary1:0,months1:13,salary2:0,months2:13,otherIncome:0,debts:0,childcare:0,familyCosts:0};
+let data={...defaults,...JSON.parse(localStorage.getItem("mortgageCH")||"{}")};let offers=JSON.parse(localStorage.getItem("mortgageOffers")||"[]");
+const ids=Object.keys(defaults);
+function val(id){return Number(document.getElementById(id).value)||0}
+function fmt(n){return new Intl.NumberFormat("it-CH",{style:"currency",currency:"CHF",maximumFractionDigits:0}).format(n||0)}
+function set(id,v){document.getElementById(id).value=v}
+function save(){ids.forEach(id=>{let el=document.getElementById(id);data[id]=el.type==="number"?Number(el.value)||0:el.value});localStorage.setItem("mortgageCH",JSON.stringify(data));render()}
+function calc(){
+ let price=val("price"),eq=val("equity"),fees=val("fees"),used=val("feesFromEquity")==="yes"?fees:0;
+ let down=Math.max(0,eq-used),loan=Math.max(0,price-down),rate=val("rate")/100,term=val("term"),interest=loan*rate/12;
+ let amort=val("payoff")>0?loan/(val("payoff")*12):0;
+ let extra=val("extraAmort")/12;
+ let costs=val("maintenance")+val("utilities")+val("insurance")+val("propertyTax")+val("otherCosts");
+ let rentNet=Math.max(0,val("rent")-val("rentCosts"));
+ let tax=val("taxBuffer");
+ let gross=interest+amort+extra+costs+tax,net=gross-rentNet;
+ let second=Math.max(0,loan-price*2/3),secondAmort=second/15/12;
+ let stress=loan*val("stressRate")/100/12+price*val("stressMaint")/100/12+secondAmort;
+ let annualIncome=val("salary1")*val("months1")+val("salary2")*val("months2")+val("otherIncome");
+ let affordability=annualIncome>0?stress/(annualIncome/12):0;
+ return {price,eq,fees,loan,interest,amort,extra,costs,rentNet,tax,gross,net,second,secondAmort,stress,annualIncome,affordability,term,rate};
+}
+function rows(items){return items.map(([a,b])=>`<div class="row"><span>${a}</span><b>${b}</b></div>`).join("")}
+function render(){
+ let c=calc();
+ document.getElementById("kLoan").textContent=fmt(c.loan);
+ document.getElementById("kGross").textContent=fmt(c.gross);
+ document.getElementById("kNet").textContent=fmt(c.net);
+ document.getElementById("kStress").textContent=c.annualIncome?((c.affordability*100).toFixed(1)+"%"):"—";
+ document.getElementById("summaryNote").textContent=`LTV ${(c.price?c.loan/c.price*100:0).toFixed(1)}% · interessi mensili ${fmt(c.interest)} · affitto netto ${fmt(c.rentNet)}.`;
+ document.getElementById("mortgageResults").innerHTML=rows([
+ ["Prezzo immobile",fmt(c.price)],["Capitale destinato all'acquisto",fmt(c.eq-(val("feesFromEquity")==="yes"?c.fees:0))],["Ipoteca stimata",fmt(c.loan)],["Grado d'anticipo (LTV)",(c.price?c.loan/c.price*100:0).toFixed(1)+"%"],["Interessi mensili",fmt(c.interest)],["Ammortamento per estinguere in "+val("payoff")+" anni",fmt(c.amort)],["Ammortamento volontario aggiuntivo",fmt(c.extra)],["Seconda ipoteca teorica",fmt(c.second)],["Costi operativi + riserva",fmt(c.costs)],["Accantonamento fiscale",fmt(c.tax)],["Affitto netto", "- "+fmt(c.rentNet)],["Costo netto mensile stimato",fmt(c.net)]
+ ]);
+ let taxBase=val("imputedRent")+val("rentalAnnualTax")-c.loan*val("rate")/100-val("deductMaint")-val("otherDeductions");
+ document.getElementById("taxResults").innerHTML=rows([["Reddito immobiliare imponibile semplificato",fmt(taxBase)],["Imposta indicativa su questa base",fmt(Math.max(0,taxBase)*val("taxRate")/100)],["Accantonamento fiscale mensile inserito",fmt(val("taxBuffer"))]]);
+ let fam=c.annualIncome/12;
+ document.getElementById("familyResults").innerHTML=rows([["Reddito lordo familiare annuo",fmt(c.annualIncome)],["Reddito lordo medio mensile (13esime incluse)",fmt(fam)],["Costo netto casa stimato",fmt(c.net)],["Kita / childcare",fmt(val("childcare"))],["Altri debiti",fmt(val("debts"))],["Spese familiari aggiuntive",fmt(val("familyCosts"))],["Residuo lordo dopo queste voci",fmt(fam-c.net-val("childcare")-val("debts")-val("familyCosts"))],["Costo teorico banca mensile",fmt(c.stress)],["Costo teorico / reddito lordo",fam?(c.stress/fam*100).toFixed(1)+"%":"—"]]);
+ renderOffers(c);
+}
+function renderOffers(c){
+ let sorted=[...offers].sort((a,b)=>a.rate-b.rate);
+ document.getElementById("offersList").innerHTML=sorted.length?sorted.map(o=>`<div class="offer"><div class="offerhead"><span>${esc(o.name)} · ${o.term} anni</span><span class="pill">${o.rate.toFixed(2)}%</span></div><div class="row"><span>Interessi mensili stimati</span><b>${fmt(c.loan*o.rate/100/12)}</b></div><div class="row"><span>Interessi totali nel periodo (stima semplice)</span><b>${fmt(c.loan*o.rate/100*o.term+o.fees)}</b></div><div class="row"><span>Commissioni</span><b>${fmt(o.fees)}</b></div><button class="btn danger" onclick="removeOffer('${o.id}')">Elimina</button></div>`).join(""):'<p class="small">Nessuna offerta inserita. Apri un comparatore e aggiungi qui i tassi personalizzati ricevuti.</p>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+window.removeOffer=id=>{offers=offers.filter(o=>o.id!==id);localStorage.setItem("mortgageOffers",JSON.stringify(offers));render()};
+ids.forEach(id=>{let el=document.getElementById(id);set(id,data[id]);el.addEventListener("input",save);el.addEventListener("change",save)});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab,.panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")}));
+document.getElementById("addOffer").onclick=()=>{let name=document.getElementById("offerName").value.trim();let rate=val("offerRate");if(!name||rate<=0){alert("Inserisci nome dell'istituto e tasso valido.");return}offers.push({id:String(Date.now()),name,term:val("offerTerm")||10,rate,fees:val("offerFees")});localStorage.setItem("mortgageOffers",JSON.stringify(offers));document.getElementById("offerName").value="";document.getElementById("offerRate").value="";render()};
+document.getElementById("clearOffers").onclick=()=>{if(confirm("Cancellare tutte le offerte salvate?")){offers=[];localStorage.setItem("mortgageOffers","[]");render()}};
+document.getElementById("reset").onclick=()=>{if(confirm("Ripristinare i dati iniziali?")){data={...defaults};offers=[];localStorage.removeItem("mortgageCH");localStorage.removeItem("mortgageOffers");ids.forEach(id=>set(id,data[id]));render()}};
+document.getElementById("export").onclick=()=>{let c=calc();let textOut=`RIEPILOGO IPOTECA CH\nImmobile: ${data.place}\nPrezzo: ${fmt(c.price)}\nCapitale: ${fmt(c.eq)}\nIpoteca: ${fmt(c.loan)}\nTasso: ${val("rate")}% per ${val("term")} anni\nInteressi mensili: ${fmt(c.interest)}\nCosto casa prima affitto: ${fmt(c.gross)}\nAffitto netto: ${fmt(c.rentNet)}\nCosto netto mensile: ${fmt(c.net)}\nCosto teorico banca: ${fmt(c.stress)}\nReddito lordo annuo: ${fmt(c.annualIncome)}\n\nOfferte:\n${offers.map(o=>`${o.name}: ${o.rate}% / ${o.term} anni`).join("\n")}\n\nStime indicative, da verificare con banca e consulente fiscale.`;let blob=new Blob([textOut],{type:"text/plain"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="riepilogo-ipoteca.txt";a.click();URL.revokeObjectURL(a.href)};
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
